@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>আমি – নিজের তৈরি বাংলা টাইপিং টুল</title>
+<style>
+  body {font-family: 'Noto Sans Bengali', sans-serif; padding:30px; background:#f5fffa;}
+  textarea {width:100%; height:200px; font-size:22px; padding:15px;}
+  button {padding:10px 20px; font-size:18px; margin-top:10px;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<h1 style="color:#006400; text-align:center;">আমি – বাংলা টাইপিং টুল (নিজের ম্যাপিং)</h1>
+<textarea id="input" placeholder="এখানে টাইপ করুন → ami tomake bhalobashi"></textarea><br>
+<button onclick="copy()">কপি করুন</button>
+
+<script>
+// আপনার নিজের ম্যাপিং
+const amiMapping = {
+  'a':'আ','i':'ই','I':'ঈ','u':'উ','U':'ঊ','e':'এ','oi':'ঐ','o':'ও','ou':'ঔ',
+  'k':'ক','kh':'খ','g':'গ','gh':'ঘ','NG':'ঙ','c':'চ','ch':'ছ','j':'জ','jh':'ঝ','ny':'ঞ',
+  'T':'ট','Th':'ঠ','D':'ড','Dh':'ঢ','N':'ণ','t':'ত','th':'থ','d':'দ','dh':'ধ','n':'ন',
+  'p':'প','f':'ফ','b':'ব','v':'ভ','m':'ম','z':'য','r':'র','l':'ল','S':'শ','s':'স','h':'হ',
+  'R':'ড়','Rh':'ঢ়','y':'য়','A':'া','i':'ি','I':'ী','u':'ু','U':'ূ','e':'ে','oi':'ৈ','o':'ো','ou':'ৌ',
+  '~':'ঁ','^':'্','..':'।',
+  // আপনার নিজের শর্টকাট
+  'ami':'আমি','tumi':'তুমি','apni':'আপনি','bhalobashi':'ভালোবাসি','kemon acho':'কেমন আছো?',
+  'valo achi':'ভালো আছি','dhonnobad':'ধন্যবাদ','ok':'ঠিক আছে','bye':'বিদায়'
+};
+
+let buffer = "";
+
+document.getElementById('input').addEventListener('input', function(e) {
+  let val = e.target.value;
+  let cursor = e.target.selectionStart;
+
+  // সর্বশেষ শব্দটা নিয়ে আসি
+  let lastSpace = val.lastIndexOf(' ', cursor-1) + 1;
+  let word = val.slice(lastSpace, cursor);
+
+  // ম্যাপিং চেক করি (লম্বা থেকে ছোট)
+  for (let eng of Object.keys(amiMapping).sort((a,b)=>b.length-a.length)) {
+    if (word.endsWith(eng)) {
+      let bengali = amiMapping[eng];
+      e.target.value = val.slice(0, lastSpace) + val.slice(lastSpace, cursor-eng.length) + bengali + val.slice(cursor);
+      e.target.setSelectionRange(lastSpace + bengali.length, lastSpace + bengali.length);
+      return;
+    }
+  }
+});
+
+function copy() {
+  let area = document.getElementById('input');
+  area.select();
+  document.execCommand('copy');
+  alert('কপি হয়ে গেছে!');
+}
+</script>
+</body>
+</html>
